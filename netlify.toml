@@ -1,0 +1,13 @@
+# "/" is a real working page (HTTP 200) served from index.html.
+# Missing paths are served from 404.html by Netlify's native custom-404
+# handling, with a real HTTP 404. Do not add a catch-all redirect here:
+# that would make "/" a 404 too.
+
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

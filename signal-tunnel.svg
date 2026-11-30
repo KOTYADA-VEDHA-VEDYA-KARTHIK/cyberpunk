@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-labelledby="tunnelTitle tunnelDesc">
+  <title id="tunnelTitle">Signal Tunnel</title>
+  <desc id="tunnelDesc">A glowing cyan and magenta perspective tunnel with a signal pulse at its center.</desc>
+  <defs>
+    <radialGradient id="tunnelBg" cx=".5" cy=".48" r=".78">
+      <stop offset="0" stop-color="#0a3550"/>
+      <stop offset=".42" stop-color="#061a2c"/>
+      <stop offset="1" stop-color="#02060d"/>
+    </radialGradient>
+    <linearGradient id="tunnelRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00e5ff"/>
+      <stop offset=".5" stop-color="#ff2fb3"/>
+      <stop offset="1" stop-color="#5effc8"/>
+    </linearGradient>
+    <linearGradient id="tunnelPulse" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00e5ff" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#00e5ff"/>
+      <stop offset=".55" stop-color="#ffffff"/>
+      <stop offset=".8" stop-color="#ff2fb3"/>
+      <stop offset="1" stop-color="#ff2fb3" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="tunnelScan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" opacity=".035"/>
+    </pattern>
+    <filter id="tunnelGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="tunnelSoft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#tunnelBg)"/>
+  <ellipse cx="400" cy="225" rx="230" ry="180" fill="#00e5ff" opacity=".08" filter="url(#tunnelSoft)"/>
+  <ellipse cx="400" cy="225" rx="130" ry="110" fill="#ff2fb3" opacity=".10" filter="url(#tunnelSoft)"/>
+
+  <g fill="none" stroke="#00e5ff" opacity=".20">
+    <path d="M0 0L400 225M800 0L400 225M0 450L400 225M800 450L400 225"/>
+    <path d="M0 88L400 225M0 168L400 225M0 282L400 225M0 362L400 225"/>
+    <path d="M800 88L400 225M800 168L400 225M800 282L400 225M800 362L400 225"/>
+    <path d="M0 450L120 330M800 450L680 330"/>
+  </g>
+
+  <g fill="none" stroke="url(#tunnelRing)" filter="url(#tunnelGlow)">
+    <rect x="22" y="16" width="756" height="418" rx="34" opacity=".20"/>
+    <rect x="82" y="46" width="636" height="358" rx="28" opacity=".26"/>
+    <rect x="142" y="76" width="516" height="298" rx="22" opacity=".36"/>
+    <rect x="202" y="108" width="396" height="234" rx="18" opacity=".48"/>
+    <rect x="256" y="140" width="288" height="170" rx="14" opacity=".62"/>
+    <rect x="306" y="170" width="188" height="110" rx="10" opacity=".78"/>
+    <rect x="346" y="193" width="108" height="64" rx="8" opacity=".95"/>
+  </g>
+
+  <g fill="#04101e" stroke="#00e5ff" stroke-width="1.5" opacity=".72">
+    <path d="M0 92H128V354H0Z"/>
+    <path d="M672 92H800V354H672Z"/>
+  </g>
+  <g fill="#00e5ff" opacity=".55">
+    <rect x="16" y="118" width="94" height="4" rx="2"/>
+    <rect x="16" y="134" width="62" height="3" rx="1.5"/>
+    <rect x="16" y="152" width="80" height="3" rx="1.5"/>
+    <rect x="690" y="118" width="94" height="4" rx="2"/>
+    <rect x="722" y="134" width="62" height="3" rx="1.5"/>
+    <rect x="704" y="152" width="80" height="3" rx="1.5"/>
+  </g>
+  <g fill="#ff2fb3" opacity=".7">
+    <rect x="16" y="304" width="72" height="3" rx="1.5"/>
+    <rect x="16" y="320" width="48" height="3" rx="1.5"/>
+    <rect x="712" y="304" width="72" height="3" rx="1.5"/>
+    <rect x="736" y="320" width="48" height="3" rx="1.5"/>
+  </g>
+  <g fill="none" stroke="#5effc8" opacity=".6">
+    <path d="M22 178h54l12 18 12-36 12 36 12-18h52"/>
+    <path d="M778 178h-54l-12 18-12-36-12 36-12-18h-52"/>
+  </g>
+
+  <g fill="none" stroke="#00e5ff" opacity=".30">
+    <path d="M0 450L400 225M800 450L400 225"/>
+    <path d="M100 450L400 225M200 450L400 225M300 450L400 225M500 450L400 225M600 450L400 225M700 450L400 225"/>
+    <path d="M0 336H800M0 354H800M0 378H800M0 408H800M0 442H800"/>
+  </g>
+  <path d="M0 330H800" stroke="#ff2fb3" stroke-width="2" opacity=".45"/>
+
+  <path d="M150 225H320L338 201L356 249L374 213L392 240L408 225H650" fill="none" stroke="url(#tunnelPulse)" stroke-width="3" stroke-linecap="round" filter="url(#tunnelGlow)"/>
+  <g filter="url(#tunnelGlow)">
+    <circle cx="400" cy="225" r="7" fill="#ffffff"/>
+    <circle cx="400" cy="225" r="22" fill="none" stroke="#5effc8" stroke-width="2" opacity=".8"/>
+    <circle cx="400" cy="225" r="44" fill="none" stroke="#00e5ff" stroke-width="1" opacity=".35"/>
+  </g>
+
+  <g fill="#ffffff" opacity=".55">
+    <circle cx="168" cy="86" r="1.5"/>
+    <circle cx="626" cy="72" r="1.5"/>
+    <circle cx="702" cy="206" r="1.5"/>
+    <circle cx="96" cy="250" r="1.5"/>
+    <circle cx="270" cy="392" r="1.5"/>
+    <circle cx="548" cy="388" r="1.5"/>
+  </g>
+
+  <rect width="800" height="450" fill="url(#tunnelScan)"/>
+</svg>

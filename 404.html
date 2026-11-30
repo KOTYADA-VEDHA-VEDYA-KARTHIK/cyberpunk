@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · Page not found</title>
+<meta name="theme-color" content="#050b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050b14'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='21' font-weight='bold' text-anchor='middle' fill='%23007fff'%3E404%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #050b14;
+    --surface: rgba(8, 22, 38, .93);
+    --ink: #e6f6ff;
+    --muted: #9fb9cc;
+    --accent: #00d9ff;
+    --cyan: #00b4d8;
+    --pink: #ff2fb3;
+    --soft: rgba(0, 217, 255, .10);
+    --line: rgba(0, 217, 255, .26);
+    --line-strong: rgba(0, 217, 255, .46);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: clamp(12px, 2.5vw, 28px);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    background:
+      radial-gradient(900px 520px at 12% 4%, rgba(0,127,255,.22), transparent 68%),
+      radial-gradient(820px 520px at 88% 96%, rgba(255,0,170,.16), transparent 68%),
+      radial-gradient(ellipse at 50% 112%, rgba(0,229,255,.20), transparent 62%),
+      linear-gradient(rgba(0,229,255,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,.07) 1px, transparent 1px),
+      var(--bg);
+    background-size: auto, auto, auto, 36px 36px, 36px 36px, auto;
+  }
+
+  .layout {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    display: grid;
+    gap: clamp(14px, 2vw, 24px);
+    align-items: start;
+  }
+  .card {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    padding: clamp(20px, 3.4vw, 34px);
+    background: linear-gradient(158deg, rgba(12,30,50,.96), rgba(5,13,25,.97));
+    border: 1px solid rgba(0,229,255,.42);
+    border-radius: 22px;
+    box-shadow: 0 0 0 1px rgba(0,229,255,.08), 0 24px 60px rgba(0,0,0,.6), 0 0 52px rgba(0,217,255,.20), inset 0 1px 0 rgba(255,255,255,.05);
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 11%; right: 11%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--pink), transparent);
+    border-radius: 0 0 4px 4px;
+  }
+  .intro { text-align: center; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 6px;
+    padding: 5px 12px;
+    color: var(--accent);
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: 700 .62rem/1 ui-monospace, "Courier New", monospace;
+    letter-spacing: .14em;
+  }
+  .eyebrow i {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(0,127,255,.14);
+  }
+  .big {
+    margin: 4px 0 2px;
+    font-size: clamp(4.6rem, 15vw, 7.6rem);
+    font-weight: 900;
+    line-height: .92;
+    letter-spacing: -.085em;
+    background: linear-gradient(140deg, #00e5ff 0%, #00a8ff 46%, #ff2fb3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 8px 16px rgba(0,127,255,.22));
+  }
+  h1.err {
+    margin: 6px 0 8px;
+    font-size: clamp(1.2rem, 3.4vw, 1.55rem);
+    font-weight: 750;
+    letter-spacing: -.02em;
+  }
+  h1.err::after {
+    content: "";
+    display: block;
+    width: 38px; height: 3px;
+    margin: 9px auto 0;
+    border-radius: 3px;
+    background: var(--accent);
+  }
+  p.joke {
+    margin: 0;
+    color: var(--muted);
+    font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+    font-size: clamp(.9rem, 2.6vw, 1rem);
+    line-height: 1.5;
+  }
+
+  .tabs { display: flex; gap: 8px; justify-content: center; margin: 0 0 14px; }
+  .tab {
+    min-height: 42px;
+    padding: .5rem 1.1rem;
+    color: var(--muted);
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: 700 .72rem/1 ui-monospace, "Courier New", monospace;
+    letter-spacing: .1em;
+    cursor: pointer;
+  }
+  .tab[aria-selected="true"] {
+    color: #04121f;
+    background: linear-gradient(140deg, #00e5ff, #ff2fb3);
+    border-color: transparent;
+    box-shadow: 0 6px 18px rgba(0,217,255,.32);
+  }
+  .panel[hidden] { display: none; }
+
+  .hud { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; margin: 0 0 10px; }
+  .hud span {
+    display: inline-flex; align-items: baseline; gap: 7px;
+    padding: 6px 12px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: 700 .58rem/1 ui-monospace, "Courier New", monospace;
+    letter-spacing: .1em;
+    color: var(--muted);
+  }
+  .hud b { color: var(--ink); font-size: .78rem; letter-spacing: 0; }
+
+  .shell {
+    position: relative;
+    margin: 0 auto;
+    padding: 6px;
+    background: linear-gradient(145deg, #1d415c, #0b2031);
+    border: 1px solid #08202f;
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 14px 28px rgba(11,42,65,.20);
+    overflow: hidden;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
+    border-radius: 11px;
+    touch-action: none;
+    cursor: crosshair;
+    outline: none;
+  }
+  .overlay {
+    position: absolute;
+    inset: 6px;
+    display: grid;
+    place-items: center;
+    background: rgba(6,24,38,.68);
+    border-radius: 11px;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+  .overlay[hidden] { display: none; }
+  .overlay button {
+    min-height: 46px;
+    padding: .65rem 1.3rem;
+    color: #04121f;
+    background: linear-gradient(140deg, #00e5ff, #ff2fb3);
+    border: 0;
+    border-radius: 999px;
+    box-shadow: 0 8px 22px rgba(0,217,255,.34);
+    font: 700 .85rem/1 ui-monospace, "Courier New", monospace;
+    letter-spacing: .06em;
+    cursor: pointer;
+  }
+  .overlay button:hover { filter: brightness(1.08); }
+  .controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .controls button {
+    min-height: 44px;
+    padding: .55rem 1.05rem;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font: 600 .76rem/1 ui-monospace, "Courier New", monospace;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, transform .1s ease;
+  }
+  .controls button:hover { color: #04121f; background: var(--accent); border-color: var(--accent); }
+  .controls button:active { transform: translateY(1px); }
+  .help { margin: 10px 0 0; color: var(--muted); font-size: .7rem; line-height: 1.5; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  /* Desktop: two columns, intro beside the games */
+  @media (min-width: 760px) {
+    .layout { grid-template-columns: minmax(300px, .82fr) minmax(0, 1.18fr); }
+    .intro { position: sticky; top: 22px; }
+    .big { font-size: clamp(5rem, 8vw, 7rem); }
+  }
+  /* Mobile: single stacked column, thumb-friendly */
+  @media (max-width: 759px) {
+    .card { padding: 18px; border-radius: 18px; }
+    .big { font-size: clamp(4rem, 19vw, 6.4rem); }
+    .tabs .tab { flex: 1 1 0; padding: .5rem .4rem; font-size: .68rem; }
+    .hud span { padding: 5px 9px; font-size: .54rem; }
+    .help { font-size: .66rem; }
+  }
+  @media (max-height: 760px) and (min-width: 760px) {
+    .card { padding: 16px 22px; }
+    .big { font-size: 4.4rem; }
+    canvas { width: min(100%, calc(44dvh * 1.6)); margin: 0 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main class="layout">
+  <section class="card intro">
+    <p class="eyebrow"><i aria-hidden="true"></i> ERROR · 404</p>
+    <p class="big" aria-hidden="true">404</p>
+    <h1 class="err">Page not found.</h1>
+    <p class="joke">Returned to sender. The sender was us. We’re very sorry.</p>
+  </section>
+
+  <section class="card games" aria-label="Games">
+    <div class="tabs" role="tablist" aria-label="Choose a game">
+      <button class="tab" id="tabBreak" type="button" role="tab" aria-selected="true" aria-controls="panelBreak">BREAKOUT</button>
+      <button class="tab" id="tabFlappy" type="button" role="tab" aria-selected="false" aria-controls="panelFlappy">FLAPPY</button>
+    </div>
+
+    <div class="panel" id="panelBreak" role="tabpanel" aria-labelledby="tabBreak">
+      <div class="hud">
+        <span>WAVE <b id="wave">1</b></span>
+        <span>SCORE <b id="score">0</b></span>
+        <span>LIVES <b id="lives">3</b></span>
+      </div>
+      <div class="shell">
+        <canvas id="game" width="800" height="500" tabindex="0" aria-label="Brick breaker. Move with mouse, finger or arrow keys. Click, tap or Space to launch. Hit the top with the ball to start the next wave."></canvas>
+        <div class="overlay" id="overlay"><button id="start" type="button">PLAY</button></div>
+      </div>
+      <div class="controls">
+        <button id="launch" type="button">Launch</button>
+        <button id="pause" type="button">Pause</button>
+      </div>
+      <p class="help">Move: mouse / finger / ← → · Launch or pause: click / tap / Space · Hit the top for the next wave.</p>
+    </div>
+
+    <div class="panel" id="panelFlappy" role="tabpanel" aria-labelledby="tabFlappy" hidden>
+      <div class="hud">
+        <span>SCORE <b id="fScore">0</b></span>
+        <span>BEST <b id="fBest">0</b></span>
+      </div>
+      <div class="shell">
+        <canvas id="flappy" width="800" height="500" tabindex="0" aria-label="Flappy bird. Click, tap, press Space or the Flap button to fly. Dodge the pipes."></canvas>
+        <div class="overlay" id="fOverlay"><button id="fStart" type="button">FLY</button></div>
+      </div>
+      <div class="controls">
+        <button id="fFlap" type="button">Flap</button>
+        <button id="fPause" type="button">Pause</button>
+      </div>
+      <p class="help">Tap / click / Space to flap. Dodge the pipes. One more try is always free.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var c = document.getElementById('game');
+  var ctx = c.getContext('2d');
+  var W = 800, H = 500;
+  var waveEl = document.getElementById('wave');
+  var scoreEl = document.getElementById('score');
+  var livesEl = document.getElementById('lives');
+  var overlay = document.getElementById('overlay');
+  var startBtn = document.getElementById('start');
+  var launchBtn = document.getElementById('launch');
+  var pauseBtn = document.getElementById('pause');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var s = {
+    mode: 'idle', level: 1, score: 0, lives: 3,
+    paddle: { x: W / 2, w: 140, y: H - 40, target: W / 2 },
+    ball: { x: W / 2, y: H - 60, r: 9, vx: 0, vy: 0, stuck: true },
+    bricks: [], keys: { l: false, r: false }, lock: 0
+  };
+  var raf = 0, last = 0;
+  var colors = ['#5ec8ff', '#7ee0ff', '#2f9fd6', '#78a9c4', '#ff9d8a'];
+
+  function hud() {
+    waveEl.textContent = s.level;
+    scoreEl.textContent = s.score;
+    livesEl.textContent = s.lives;
+  }
+
+  function build() {
+    var rows = Math.min(3 + Math.floor((s.level - 1) / 2), 6);
+    var cols = 8, gap = 7, mx = 46, top = 50, bw = (W - mx * 2 - gap * (cols - 1)) / cols, bh = 26;
+    var hp = 1 + Math.floor((s.level - 1) / 4);
+    var list = [];
+    for (var r = 0; r < rows; r++) {
+      for (var col = 0; col < cols; col++) {
+        list.push({ x: mx + col * (bw + gap), y: top + r * (bh + gap), w: bw, h: bh,
+          hp: Math.min(3, hp + ((r + col) % 5 === 0 ? 1 : 0)), color: colors[(r + col) % colors.length] });
+      }
+    }
+    s.bricks = list;
+  }
+
+  function reset() {
+    s.ball.x = s.paddle.x;
+    s.ball.y = s.paddle.y - s.ball.r - 6;
+    s.ball.vx = 0; s.ball.vy = 0; s.ball.stuck = true;
+    s.mode = 'ready';
+    launchBtn.textContent = 'Launch';
+    pauseBtn.textContent = 'Pause';
+  }
+
+  function launch() {
+    if (s.mode !== 'ready') return;
+    var speed = Math.min(560, 330 + (s.level - 1) * 18);
+    var a = (-65 + Math.random() * 130) * Math.PI / 180;
+    s.ball.vx = Math.sin(a) * speed;
+    s.ball.vy = -Math.abs(Math.cos(a) * speed);
+    s.ball.stuck = false;
+    s.mode = 'playing';
+    overlay.hidden = true;
+    startLoop();
+  }
+
+  function next() {
+    if (performance.now() < s.lock) return;
+    s.lock = performance.now() + 300;
+    s.level++;
+    s.score += 100;
+    build();
+    reset();
+    hud();
+    draw();
+  }
+
+  function lose() {
+    s.lives--;
+    hud();
+    if (s.lives <= 0) {
+      s.mode = 'idle';
+      stop();
+      overlay.hidden = false;
+      startBtn.textContent = 'GAME OVER · PLAY AGAIN';
+      draw();
+    } else { reset(); draw(); }
+  }
+
+  function update(dt) {
+    var p = s.paddle, b = s.ball;
+    var speed = 650;
+    if (s.keys.l) p.target -= speed * dt;
+    if (s.keys.r) p.target += speed * dt;
+    p.target = Math.max(p.w / 2, Math.min(W - p.w / 2, p.target));
+    p.x += (p.target - p.x) * Math.min(1, dt * 18);
+
+    if (b.stuck) { b.x = p.x; b.y = p.y - b.r - 6; return; }
+
+    var dist = Math.hypot(b.vx, b.vy) * dt;
+    var steps = Math.max(1, Math.min(8, Math.ceil(dist / 5)));
+    var sdt = dt / steps;
+    for (var i = 0; i < steps; i++) {
+      b.x += b.vx * sdt;
+      b.y += b.vy * sdt;
+
+      if (b.x - b.r < 0) { b.x = b.r; b.vx = Math.abs(b.vx); }
+      if (b.x + b.r > W) { b.x = W - b.r; b.vx = -Math.abs(b.vx); }
+
+      if (b.y - b.r < 0) { b.y = b.r; b.vy = Math.abs(b.vy); next(); return; }
+
+      if (b.vy > 0 && b.y + b.r >= p.y && b.y - b.r <= p.y + 12 &&
+          b.x >= p.x - p.w / 2 - b.r && b.x <= p.x + p.w / 2 + b.r) {
+        b.y = p.y - b.r;
+        var hit = Math.max(-1, Math.min(1, (b.x - p.x) / (p.w / 2)));
+        var sp = Math.hypot(b.vx, b.vy);
+        b.vx = Math.sin(hit * 1.05) * sp;
+        b.vy = -Math.cos(hit * 1.05) * sp;
+      }
+
+      for (var j = 0; j < s.bricks.length; j++) {
+        var k = s.bricks[j];
+        if (k.hp <= 0) continue;
+        var ox = (b.r + k.w / 2) - Math.abs(b.x - (k.x + k.w / 2));
+        var oy = (b.r + k.h / 2) - Math.abs(b.y - (k.y + k.h / 2));
+        if (ox > 0 && oy > 0) {
+          if (ox < oy) { b.x += b.x < k.x + k.w / 2 ? -ox : ox; b.vx = -b.vx; }
+          else { b.y += b.y < k.y + k.h / 2 ? -oy : oy; b.vy = -b.vy; }
+          k.hp--;
+          s.score += 10;
+          hud();
+          break;
+        }
+      }
+
+      if (b.y - b.r > H + 20) { lose(); return; }
+    }
+  }
+
+  function draw() {
+    var sx = c.width / W, sy = c.height / H;
+    ctx.setTransform(sx, 0, 0, sy, 0, 0);
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#10293c'); g.addColorStop(1, '#071824');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = 'rgba(94,200,255,.07)';
+    ctx.lineWidth = 1;
+    for (var x = 0; x < W; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (var y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    ctx.fillStyle = 'rgba(94,200,255,.3)';
+    ctx.fillRect(0, 0, W, 4);
+
+    for (var i = 0; i < s.bricks.length; i++) {
+      var k = s.bricks[i];
+      if (k.hp <= 0) continue;
+      ctx.fillStyle = k.color;
+      ctx.fillRect(k.x, k.y, k.w, k.h);
+      ctx.strokeStyle = '#081a28';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(k.x, k.y, k.w, k.h);
+      if (k.hp > 1) {
+        ctx.strokeStyle = 'rgba(8,26,40,.7)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(k.x + k.w * .2, k.y + 4);
+        ctx.lineTo(k.x + k.w * .35, k.y + k.h - 4);
+        ctx.stroke();
+      }
+    }
+
+    var p = s.paddle;
+    ctx.fillStyle = '#7ee0ff';
+    ctx.fillRect(p.x - p.w / 2, p.y, p.w, 12);
+    ctx.fillStyle = '#081a28';
+    ctx.fillRect(p.x - 8, p.y, 16, 12);
+
+    var b = s.ball;
+    var mg = ctx.createRadialGradient(b.x - 3, b.y - 3, 1, b.x, b.y, b.r);
+    mg.addColorStop(0, '#ffffff');
+    mg.addColorStop(.45, '#dfe9ef');
+    mg.addColorStop(1, '#6b7f8f');
+    ctx.fillStyle = mg;
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    ctx.beginPath(); ctx.arc(b.x - 3, b.y - 3, 2, 0, Math.PI * 2); ctx.fill();
+
+    if (s.mode === 'ready') {
+      ctx.fillStyle = '#5ec8ff';
+      ctx.font = '700 16px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('CLICK / TAP / SPACE TO LAUNCH', W / 2, H - 70);
+      ctx.textAlign = 'left';
+    }
+  }
+
+  function frame(t) {
+    raf = requestAnimationFrame(frame);
+    var dt = Math.min(.033, (t - last) / 1000 || 0);
+    last = t;
+    if (s.mode === 'playing') update(dt);
+    else if (s.mode === 'ready') {
+      s.paddle.x += (s.paddle.target - s.paddle.x) * Math.min(1, dt * 18);
+      s.ball.x = s.paddle.x; s.ball.y = s.paddle.y - s.ball.r - 6;
+    } else if (s.mode === 'idle') { s.paddle.x += (s.paddle.target - s.paddle.x) * Math.min(1, dt * 12); }
+    draw();
+  }
+  function startLoop() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+
+  function pointerX(e) {
+    var r = c.getBoundingClientRect();
+    return Math.max(s.paddle.w / 2, Math.min(W - s.paddle.w / 2, ((e.clientX - r.left) / r.width) * W));
+  }
+  c.addEventListener('pointerdown', function (e) {
+    try { c.focus({ preventScroll: true }); } catch (err) { c.focus(); }
+    s.paddle.target = pointerX(e);
+    if (s.mode === 'ready') launch();
+    else if (s.mode === 'idle') restart();
+    else if (s.mode === 'paused') resume();
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+  c.addEventListener('pointermove', function (e) { s.paddle.target = pointerX(e); });
+  c.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft' || e.key === 'a') { s.keys.l = true; e.preventDefault(); }
+    else if (e.key === 'ArrowRight' || e.key === 'd') { s.keys.r = true; e.preventDefault(); }
+    else if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      if (s.mode === 'ready') launch();
+      else if (s.mode === 'playing') pause();
+      else if (s.mode === 'paused') resume();
+      else if (s.mode === 'idle') restart();
+    }
+  });
+  c.addEventListener('keyup', function (e) {
+    if (e.key === 'ArrowLeft' || e.key === 'a') s.keys.l = false;
+    if (e.key === 'ArrowRight' || e.key === 'd') s.keys.r = false;
+  });
+
+  function pause() {
+    if (s.mode !== 'playing' && s.mode !== 'ready') return;
+    s.prev = s.mode; s.mode = 'paused'; stop();
+    overlay.hidden = false; startBtn.textContent = 'RESUME';
+    pauseBtn.textContent = 'Resume'; draw();
+  }
+  function resume() {
+    if (s.mode !== 'paused') return;
+    s.mode = s.prev === 'ready' ? 'ready' : 'playing';
+    overlay.hidden = true;
+    pauseBtn.textContent = 'Pause';
+    startLoop();
+  }
+  function restart() {
+    s.level = 1; s.score = 0; s.lives = 3;
+    s.paddle.w = 140; s.paddle.target = W / 2; s.paddle.x = W / 2;
+    build(); reset(); hud(); overlay.hidden = true; draw(); startLoop();
+  }
+  startBtn.addEventListener('click', function () {
+    if (s.mode === 'idle') restart();
+    else if (s.mode === 'paused') resume();
+    else if (s.mode === 'ready') launch();
+  });
+  launchBtn.addEventListener('click', function () {
+    if (s.mode === 'ready') launch();
+    else if (s.mode === 'idle') restart();
+    else if (s.mode === 'playing') pause();
+    else if (s.mode === 'paused') resume();
+  });
+  pauseBtn.addEventListener('click', function () {
+    if (s.mode === 'playing' || s.mode === 'ready') pause();
+    else if (s.mode === 'paused') resume();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && s.mode === 'playing') pause();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && s.mode === 'playing') pause();
+  });
+  if (reduce) { /* still fully playable, just no motion effects beyond the ball */ }
+
+  build(); reset(); hud(); draw(); startLoop();
+})();
+</script>
+<script>
+/* Flappy Bird + game tabs */
+(function () {
+  'use strict';
+  var c = document.getElementById('flappy');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d');
+  var W = 800, H = 500;
+  var scoreEl = document.getElementById('fScore');
+  var bestEl = document.getElementById('fBest');
+  var overlay = document.getElementById('fOverlay');
+  var startBtn = document.getElementById('fStart');
+  var flapBtn = document.getElementById('fFlap');
+  var pauseBtn = document.getElementById('fPause');
+
+  var best = 0;
+  try { best = parseInt(localStorage.getItem('flappy404best') || '0', 10) || 0; } catch (error) { best = 0; }
+  if (bestEl) bestEl.textContent = best;
+
+  var GRAV = 900, FLAP = -330, SPEED = 165, GAP = 210, PW = 84, INTERVAL = 1.9, R = 14;
+  var s = { mode: 'idle', prev: 'playing', y: H / 2, vy: 0, pipes: [], score: 0, t: 0, last: 0 };
+  var raf = 0;
+
+  function hud() {
+    if (scoreEl) scoreEl.textContent = s.score;
+    if (bestEl) bestEl.textContent = best;
+  }
+
+  function reset() {
+    s.y = H / 2; s.vy = 0; s.pipes = []; s.score = 0; s.t = 0;
+    hud();
+  }
+
+  function start() {
+    reset();
+    s.mode = 'playing';
+    overlay.hidden = true;
+    if (startBtn) startBtn.textContent = 'FLY';
+    if (pauseBtn) pauseBtn.textContent = 'Pause';
+    startLoop();
+    flap();
+  }
+
+  function flap() {
+    if (s.mode === 'idle' || s.mode === 'dead') { start(); return; }
+    if (s.mode === 'paused') { resume(); return; }
+    if (s.mode !== 'playing') return;
+    s.vy = FLAP;
+  }
+
+  function die() {
+    if (s.mode !== 'playing') return;
+    s.mode = 'dead';
+    stop();
+    if (s.score > best) {
+      best = s.score;
+      try { localStorage.setItem('flappy404best', String(best)); } catch (error) { /* ignore */ }
+    }
+    hud();
+    overlay.hidden = false;
+    if (startBtn) startBtn.textContent = 'FLY AGAIN';
+    draw();
+  }
+
+  function pause() {
+    if (s.mode !== 'playing') return;
+    s.prev = s.mode; s.mode = 'paused'; stop();
+    if (pauseBtn) pauseBtn.textContent = 'Resume';
+    overlay.hidden = false;
+    if (startBtn) startBtn.textContent = 'RESUME';
+    draw();
+  }
+  function resume() {
+    if (s.mode !== 'paused') return;
+    s.mode = s.prev || 'playing';
+    overlay.hidden = true;
+    if (pauseBtn) pauseBtn.textContent = 'Pause';
+    startLoop();
+  }
+
+  function addPipe() {
+    var top = 70 + Math.random() * (H - GAP - 150);
+    s.pipes.push({ x: W + 20, top: top, scored: false });
+  }
+
+  function update(dt) {
+    s.t += dt;
+    if (s.t > INTERVAL) { s.t = 0; addPipe(); }
+
+    s.vy += GRAV * dt;
+    s.y += s.vy * dt;
+
+    var birdX = 250;
+    for (var i = 0; i < s.pipes.length; i++) {
+      var p = s.pipes[i];
+      p.x -= SPEED * dt;
+      if (!p.scored && p.x + PW < birdX) {
+        p.scored = true;
+        s.score++;
+        hud();
+      }
+      if (birdX + R > p.x && birdX - R < p.x + PW &&
+          (s.y - R < p.top || s.y + R > p.top + GAP)) { die(); return; }
+    }
+    s.pipes = s.pipes.filter(function (p) { return p.x > -PW - 10; });
+
+    if (s.y + R > H - 26 || s.y - R < 0) { s.y = Math.min(H - 26 - R, Math.max(R, s.y)); die(); }
+  }
+
+  function draw() {
+    var sx = c.width / W, sy = c.height / H;
+    ctx.setTransform(sx, 0, 0, sy, 0, 0);
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#10293c'); g.addColorStop(1, '#071824');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = 'rgba(94,200,255,.07)';
+    ctx.lineWidth = 1;
+    for (var x = 0; x < W; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (var y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    for (var i = 0; i < s.pipes.length; i++) {
+      var p = s.pipes[i];
+      ctx.fillStyle = '#00b4d8';
+      ctx.fillRect(p.x, 0, PW, p.top);
+      ctx.fillRect(p.x, p.top + GAP, PW, H - p.top - GAP);
+      ctx.fillStyle = '#007fff';
+      ctx.fillRect(p.x - 5, p.top - 18, PW + 10, 18);
+      ctx.fillRect(p.x - 5, p.top + GAP, PW + 10, 18);
+      ctx.strokeStyle = 'rgba(126,224,255,.7)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(p.x, 0, PW, p.top);
+      ctx.strokeRect(p.x, p.top + GAP, PW, H - p.top - GAP);
+    }
+
+    ctx.fillStyle = 'rgba(0,229,255,.5)';
+    ctx.fillRect(0, H - 26, W, 3);
+
+    var birdX = 250;
+    ctx.save();
+    ctx.translate(birdX, s.y);
+    ctx.fillStyle = '#ffd166';
+    ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#0b2a41'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#007fff';
+    ctx.beginPath(); ctx.arc(5, -5, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ff9d8a';
+    ctx.beginPath(); ctx.moveTo(R - 2, 2); ctx.lineTo(R + 12, 7); ctx.lineTo(R - 2, 11); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.6)';
+    ctx.beginPath(); ctx.ellipse(-8, 6, 8, 5, -.4, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    if (s.mode === 'idle' || s.mode === 'paused') {
+      ctx.fillStyle = 'rgba(126,224,255,.85)';
+      ctx.font = '700 17px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(s.mode === 'idle' ? 'PRESS FLY / SPACE' : 'PAUSED', W / 2, H / 2 - 70);
+      ctx.textAlign = 'left';
+    }
+  }
+
+  function frame(t) {
+    raf = requestAnimationFrame(frame);
+    var dt = Math.min(.033, (t - s.last) / 1000 || 0);
+    s.last = t;
+    if (s.mode === 'playing') update(dt);
+    draw();
+  }
+  function startLoop() { if (!raf) { s.last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+
+  c.addEventListener('pointerdown', function (e) {
+    try { c.focus({ preventScroll: true }); } catch (err) { c.focus(); }
+    flap();
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+  c.addEventListener('keydown', function (e) {
+    if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'Enter') {
+      e.preventDefault();
+      flap();
+    }
+  });
+  if (startBtn) startBtn.addEventListener('click', function () {
+    if (s.mode === 'paused') resume(); else start();
+  });
+  if (flapBtn) flapBtn.addEventListener('click', flap);
+  if (pauseBtn) pauseBtn.addEventListener('click', function () {
+    if (s.mode === 'playing') pause(); else if (s.mode === 'paused') resume();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && s.mode === 'playing') pause();
+  });
+
+  reset();
+  draw();
+})();
+
+/* Tab switching */
+(function () {
+  'use strict';
+  var tb = document.getElementById('tabBreak');
+  var tf = document.getElementById('tabFlappy');
+  var pb = document.getElementById('panelBreak');
+  var pf = document.getElementById('panelFlappy');
+  if (!tb || !tf || !pb || !pf) return;
+
+  function activate(which) {
+    var isBreak = which === 'break';
+    pb.hidden = !isBreak;
+    pf.hidden = isBreak;
+    tb.setAttribute('aria-selected', String(isBreak));
+    tf.setAttribute('aria-selected', String(!isBreak));
+    var breakPause = document.getElementById('pause');
+    var flappyPause = document.getElementById('fPause');
+    if (isBreak) {
+      if (flappyPause && flappyPause.textContent === 'Pause') flappyPause.click();
+      try { document.getElementById('game').focus({ preventScroll: true }); } catch (error) { document.getElementById('game').focus(); }
+    } else {
+      if (breakPause && breakPause.textContent === 'Pause') breakPause.click();
+      try { document.getElementById('flappy').focus({ preventScroll: true }); } catch (error) { document.getElementById('flappy').focus(); }
+    }
+  }
+  tb.addEventListener('click', function () { activate('break'); });
+  tf.addEventListener('click', function () { activate('flappy'); });
+})();
+
+</script>
+</body>
+</html>

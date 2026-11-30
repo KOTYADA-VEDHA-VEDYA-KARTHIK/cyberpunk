@@ -1,0 +1,4 @@
+# Native 404 handling is used on purpose.
+# Netlify and Cloudflare Pages serve /index.html at / with HTTP 200,
+# and /404.html with a real HTTP 404 for missing paths.
+# No catch-all redirect: it would turn the working home page into a 404.

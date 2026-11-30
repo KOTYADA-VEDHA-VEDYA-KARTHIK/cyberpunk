@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-labelledby="cityTitle cityDesc">
+  <title id="cityTitle">Night Grid</title>
+  <desc id="cityDesc">A neon cyberpunk skyline in cyan and magenta above a glowing perspective grid.</desc>
+  <defs>
+    <linearGradient id="citySky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#02060d"/>
+      <stop offset=".52" stop-color="#07182b"/>
+      <stop offset="1" stop-color="#100a24"/>
+    </linearGradient>
+    <linearGradient id="citySun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00e5ff"/>
+      <stop offset=".48" stop-color="#ff2fb3"/>
+      <stop offset="1" stop-color="#ff8a00"/>
+    </linearGradient>
+    <radialGradient id="cityGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ff2fb3" stop-opacity=".75"/>
+      <stop offset=".55" stop-color="#ff2fb3" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ff2fb3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cityFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06223a"/>
+      <stop offset="1" stop-color="#02060d"/>
+    </linearGradient>
+    <linearGradient id="cityTower" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b2740"/>
+      <stop offset="1" stop-color="#030a13"/>
+    </linearGradient>
+    <pattern id="cityWindowsA" width="16" height="14" patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="4" height="3" fill="#00e5ff" opacity=".72"/>
+      <rect x="9" y="8" width="3" height="3" fill="#ff2fb3" opacity=".55"/>
+    </pattern>
+    <pattern id="cityWindowsB" width="22" height="18" patternUnits="userSpaceOnUse">
+      <rect x="3" y="3" width="5" height="3" fill="#5effc8" opacity=".55"/>
+      <rect x="12" y="10" width="4" height="3" fill="#00e5ff" opacity=".42"/>
+    </pattern>
+    <pattern id="cityScan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" opacity=".035"/>
+    </pattern>
+    <filter id="citySoft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="cityNeon" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="citySunClip"><circle cx="400" cy="188" r="106"/></clipPath>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#citySky)"/>
+  <ellipse cx="400" cy="188" rx="255" ry="180" fill="url(#cityGlow)" opacity=".7"/>
+  <circle cx="400" cy="188" r="106" fill="url(#citySun)" filter="url(#cityNeon)"/>
+  <g clip-path="url(#citySunClip)" opacity=".72">
+    <rect x="280" y="192" width="240" height="2" fill="#07182b"/>
+    <rect x="280" y="210" width="240" height="3" fill="#07182b"/>
+    <rect x="280" y="231" width="240" height="4" fill="#07182b"/>
+    <rect x="280" y="255" width="240" height="5" fill="#07182b"/>
+    <rect x="280" y="283" width="240" height="6" fill="#07182b"/>
+  </g>
+
+  <g stroke="#9fefff" stroke-width="1" opacity=".16">
+    <path d="M40 22l-8 30M128 48l-8 30M206 14l-7 26M604 34l-8 30M704 12l-7 26M752 62l-8 30M94 96l-6 22M672 104l-6 22"/>
+  </g>
+
+  <g fill="url(#cityTower)">
+    <rect x="-10" y="292" width="96" height="158"/>
+    <rect x="70" y="270" width="64" height="180"/>
+    <rect x="124" y="306" width="48" height="144"/>
+    <rect x="180" y="286" width="54" height="164"/>
+    <rect x="576" y="282" width="52" height="168"/>
+    <rect x="620" y="262" width="70" height="188"/>
+    <rect x="682" y="296" width="52" height="154"/>
+    <rect x="726" y="276" width="84" height="174"/>
+  </g>
+  <g opacity=".78">
+    <rect x="-10" y="292" width="96" height="158" fill="url(#cityWindowsA)"/>
+    <rect x="70" y="270" width="64" height="180" fill="url(#cityWindowsB)"/>
+    <rect x="124" y="306" width="48" height="144" fill="url(#cityWindowsA)"/>
+    <rect x="180" y="286" width="54" height="164" fill="url(#cityWindowsB)"/>
+    <rect x="576" y="282" width="52" height="168" fill="url(#cityWindowsB)"/>
+    <rect x="620" y="262" width="70" height="188" fill="url(#cityWindowsA)"/>
+    <rect x="682" y="296" width="52" height="154" fill="url(#cityWindowsB)"/>
+    <rect x="726" y="276" width="84" height="174" fill="url(#cityWindowsA)"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M-10 292H86M70 270h64M180 286h54M620 262h70M726 276h84" stroke="#00e5ff" stroke-width="2" opacity=".65"/>
+    <path d="M124 306h48M576 282h52M682 296h52" stroke="#ff2fb3" stroke-width="2" opacity=".55"/>
+    <path d="M32 292V246M226 286V238M660 262V212M768 276V226" stroke="#5effc8" stroke-width="2" opacity=".55"/>
+  </g>
+  <g filter="url(#cityNeon)">
+    <circle cx="32" cy="246" r="3" fill="#ff2fb3"/>
+    <circle cx="226" cy="238" r="3" fill="#00e5ff"/>
+    <circle cx="660" cy="212" r="3" fill="#ff2fb3"/>
+    <circle cx="768" cy="226" r="3" fill="#5effc8"/>
+  </g>
+
+  <rect y="330" width="800" height="120" fill="url(#cityFloor)"/>
+  <g fill="none" stroke="#00e5ff" opacity=".38">
+    <path d="M0 450L400 330M100 450L400 330M200 450L400 330M300 450L400 330M500 450L400 330M600 450L400 330M700 450L400 330M800 450L400 330"/>
+    <path d="M0 340H800M0 354H800M0 370H800M0 390H800M0 414H800M0 442H800"/>
+  </g>
+  <path d="M0 330H800" stroke="#ff2fb3" stroke-width="2" opacity=".55"/>
+  <g stroke-linecap="round" opacity=".42">
+    <path d="M118 386h74" stroke="#ff2fb3" stroke-width="3"/>
+    <path d="M206 404h42" stroke="#00e5ff" stroke-width="2"/>
+    <path d="M558 392h68" stroke="#00e5ff" stroke-width="3"/>
+    <path d="M646 416h38" stroke="#ff2fb3" stroke-width="2"/>
+    <path d="M330 438h140" stroke="#5effc8" stroke-width="2" opacity=".6"/>
+  </g>
+
+  <g fill="url(#cityTower)" stroke="#00e5ff" stroke-width="1.5">
+    <rect x="-18" y="218" width="96" height="232"/>
+    <rect x="66" y="254" width="62" height="196"/>
+    <rect x="652" y="238" width="76" height="212"/>
+    <rect x="720" y="204" width="96" height="246"/>
+  </g>
+  <g opacity=".72">
+    <rect x="-18" y="218" width="96" height="232" fill="url(#cityWindowsB)"/>
+    <rect x="66" y="254" width="62" height="196" fill="url(#cityWindowsA)"/>
+    <rect x="652" y="238" width="76" height="212" fill="url(#cityWindowsA)"/>
+    <rect x="720" y="204" width="96" height="246" fill="url(#cityWindowsB)"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M-18 218H78M66 254h62M652 238h76M720 204h96" stroke="#ff2fb3" stroke-width="2" opacity=".8"/>
+    <path d="M-18 450V218M78 450V218M66 450V254M128 450V254M652 450V238M728 450V238M720 450V204M816 450V204" stroke="#00e5ff" stroke-width="1" opacity=".28"/>
+  </g>
+  <g filter="url(#cityNeon)">
+    <path d="M40 218V176" stroke="#5effc8" stroke-width="3"/>
+    <circle cx="40" cy="172" r="3.5" fill="#5effc8"/>
+    <path d="M758 204V156" stroke="#ff2fb3" stroke-width="3"/>
+    <circle cx="758" cy="152" r="3.5" fill="#ff2fb3"/>
+  </g>
+
+  <rect width="800" height="450" fill="url(#cityScan)"/>
+</svg>

@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>200 · Signal found</title>
+<meta name="theme-color" content="#050b14">
+<meta name="description" content="The working page for the haX.baby 404 Hackathon. This link returns HTTP 200; the broken link returns a custom 404 with two games.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050b14'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='21' font-weight='bold' text-anchor='middle' fill='%235effc8'%3E200%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #050b14;
+    --ink: #e6f6ff;
+    --muted: #9fb9cc;
+    --accent: #00d9ff;
+    --ok: #5effc8;
+    --pink: #ff2fb3;
+    --soft: rgba(0, 217, 255, .10);
+    --line: rgba(0, 217, 255, .26);
+    --line-strong: rgba(0, 217, 255, .46);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: clamp(14px, 4vw, 32px);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    background:
+      radial-gradient(900px 520px at 12% 4%, rgba(0,127,255,.22), transparent 68%),
+      radial-gradient(820px 520px at 88% 96%, rgba(255,0,170,.16), transparent 68%),
+      radial-gradient(ellipse at 50% 112%, rgba(0,229,255,.20), transparent 62%),
+      linear-gradient(rgba(0,229,255,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,.07) 1px, transparent 1px),
+      var(--bg);
+    background-size: auto, auto, auto, 36px 36px, 36px 36px, auto;
+  }
+
+  .card {
+    position: relative;
+    width: min(100%, 700px);
+    min-width: 0;
+    padding: clamp(28px, 5.5vw, 48px) clamp(22px, 5vw, 46px);
+    text-align: center;
+    background: linear-gradient(158deg, rgba(12,30,50,.96), rgba(5,13,25,.97));
+    border: 1px solid rgba(0,229,255,.42);
+    border-radius: 24px;
+    box-shadow: 0 0 0 1px rgba(0,229,255,.08), 0 24px 60px rgba(0,0,0,.6), 0 0 52px rgba(0,217,255,.20), inset 0 1px 0 rgba(255,255,255,.05);
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 11%; right: 11%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--pink), transparent);
+    border-radius: 0 0 4px 4px;
+  }
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px);
+    mix-blend-mode: screen;
+    opacity: .55;
+  }
+
+  .eyebrow {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    padding: 6px 13px;
+    color: var(--ok);
+    background: rgba(94,255,200,.07);
+    border: 1px solid rgba(94,255,200,.32);
+    border-radius: 999px;
+    font: 700 .62rem/1 ui-monospace, "Courier New", monospace;
+    letter-spacing: .15em;
+  }
+  .eyebrow i {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 0 4px rgba(94,255,200,.13), 0 0 12px rgba(94,255,200,.8);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  .big {
+    position: relative;
+    z-index: 1;
+    margin: 2px 0 0;
+    font-size: clamp(5.6rem, 24vw, 9.6rem);
+    font-weight: 900;
+    line-height: .84;
+    letter-spacing: -.09em;
+    background: linear-gradient(140deg, #00e5ff 0%, #5effc8 58%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 10px 22px rgba(0,217,255,.22));
+  }
+
+  h1 {
+    position: relative;
+    z-index: 1;
+    margin: 18px 0 8px;
+    font-size: clamp(1.35rem, 4.6vw, 1.85rem);
+    font-weight: 750;
+    letter-spacing: -.025em;
+  }
+  h1::after {
+    content: "";
+    display: block;
+    width: 42px; height: 3px;
+    margin: 10px auto 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--ok), var(--accent));
+  }
+  .lede {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(.92rem, 2.8vw, 1.02rem);
+    line-height: 1.55;
+  }
+
+  .cta {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+    margin: clamp(22px, 4vw, 30px) 0 0;
+    padding: .8rem 1.35rem;
+    color: #04121f;
+    background: linear-gradient(140deg, #00e5ff, #ff2fb3);
+    border-radius: 999px;
+    box-shadow: 0 10px 26px rgba(0,217,255,.30);
+    font: 800 .8rem/1 ui-monospace, "Courier New", monospace;
+    letter-spacing: .07em;
+    text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  }
+  .cta span { font-size: 1.05rem; transition: transform .15s ease; }
+  .cta:hover { filter: brightness(1.07); box-shadow: 0 14px 32px rgba(0,217,255,.40); }
+  .cta:hover span { transform: translateX(3px); }
+  .cta:active { transform: translateY(1px); }
+
+  .routes {
+    position: relative;
+    z-index: 1;
+    margin: clamp(26px, 4vw, 34px) 0 0;
+    text-align: left;
+    background: rgba(2, 10, 20, .55);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .routes-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 15px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(0, 217, 255, .05);
+    font: 700 .56rem/1 ui-monospace, "Courier New", monospace;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .routes-head h2 { margin: 0; color: var(--accent); font: inherit; }
+  .routes-head span { color: var(--muted); }
+  .route {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 14px;
+    align-items: center;
+    padding: 12px 15px;
+    border-bottom: 1px solid rgba(0, 217, 255, .10);
+  }
+  .route:last-child { border-bottom: 0; }
+  .route code {
+    min-width: 0;
+    color: var(--ink);
+    font: 600 .72rem/1.35 ui-monospace, "Courier New", monospace;
+    overflow-wrap: anywhere;
+  }
+  .route .desc {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: .7rem;
+    line-height: 1.4;
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 58px;
+    padding: 5px 8px;
+    border: 1px solid;
+    border-radius: 999px;
+    font: 800 .55rem/1 ui-monospace, "Courier New", monospace;
+    letter-spacing: .08em;
+    white-space: nowrap;
+  }
+  .status.ok { color: var(--ok); background: rgba(94,255,200,.07); border-color: rgba(94,255,200,.30); }
+  .status.bad { color: #ff8ad8; background: rgba(255,47,179,.07); border-color: rgba(255,47,179,.32); }
+
+  .gallery {
+    position: relative;
+    z-index: 1;
+    margin: clamp(20px, 3vw, 26px) 0 0;
+    text-align: left;
+  }
+  .gallery-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    font: 700 .56rem/1 ui-monospace, "Courier New", monospace;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .gallery-head h2 { margin: 0; color: var(--accent); font: inherit; }
+  .gallery-head span { color: var(--muted); }
+  .shots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .shot {
+    position: relative;
+    margin: 0;
+    background: #02060c;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,.28);
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    filter: saturate(1.08) contrast(1.04);
+    transition: transform .35s ease, filter .35s ease;
+  }
+  .shot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, transparent 52%, rgba(2,8,16,.9) 100%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px);
+  }
+  .shot:hover img { transform: scale(1.045); filter: saturate(1.18) contrast(1.08); }
+  .shot figcaption {
+    position: absolute;
+    left: 10px; right: 10px; bottom: 9px;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    color: var(--ink);
+    font: 800 .54rem/1 ui-monospace, "Courier New", monospace;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .shot figcaption span { color: var(--pink); }
+
+  .about {
+    position: relative;
+    z-index: 1;
+    margin: clamp(20px, 3vw, 26px) 0 0;
+    text-align: left;
+    color: var(--muted);
+    font-size: .78rem;
+    line-height: 1.65;
+  }
+  .about strong { color: var(--ink); font-weight: 700; }
+  .play {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .play span {
+    padding: 9px 11px;
+    color: var(--muted);
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: .66rem;
+    line-height: 1.45;
+  }
+  .play b {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--accent);
+    font: 800 .55rem/1 ui-monospace, "Courier New", monospace;
+    letter-spacing: .12em;
+  }
+
+  .meta {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: clamp(22px, 3.5vw, 28px) 0 0;
+    color: var(--muted);
+    font: 700 .55rem/1 ui-monospace, "Courier New", monospace;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+  .meta span {
+    padding: 6px 10px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+  .meta .live { color: var(--ok); border-color: rgba(94,255,200,.28); }
+  .meta .dot { color: var(--line-strong); padding: 0; background: none; border: 0; }
+  .fineprint {
+    position: relative;
+    z-index: 1;
+    margin: 12px 0 0;
+    color: #6f8ba0;
+    font-size: .6rem;
+    line-height: 1.5;
+  }
+
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .55; transform: scale(.82); }
+  }
+
+  @media (max-width: 480px) {
+    .card { border-radius: 20px; }
+    .cta { width: 100%; }
+    .routes-head, .route { padding-left: 12px; padding-right: 12px; }
+    .route code { font-size: .64rem; }
+    .shots { grid-template-columns: 1fr; }
+    .play { grid-template-columns: 1fr; }
+    .meta { font-size: .5rem; letter-spacing: .1em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .eyebrow i { animation: none; }
+    .cta, .cta span { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="card">
+  <p class="eyebrow"><i aria-hidden="true"></i> SYSTEM · ONLINE</p>
+  <p class="big" aria-hidden="true">200</p>
+  <h1>This link works.</h1>
+  <p class="lede">The other one doesn’t. That’s the point.</p>
+
+  <a class="cta" href="/this-does-not-exist">Open the broken page <span aria-hidden="true">→</span></a>
+
+  <section class="routes" aria-labelledby="routes-title">
+    <div class="routes-head">
+      <h2 id="routes-title">Route map</h2>
+      <span>2 endpoints</span>
+    </div>
+    <div class="route">
+      <code>GET /</code>
+      <span class="status ok">200 OK</span>
+      <span class="desc">Live page · you are here</span>
+    </div>
+    <div class="route">
+      <code>GET /this-does-not-exist</code>
+      <span class="status bad">404</span>
+      <span class="desc">Custom error page · Breakout + Flappy Bird</span>
+    </div>
+  </section>
+
+  <section class="gallery" aria-labelledby="gallery-title">
+    <div class="gallery-head">
+      <h2 id="gallery-title">Signal feed</h2>
+      <span>2 captures</span>
+    </div>
+    <div class="shots">
+      <figure class="shot">
+        <img src="assets/cyber-city.svg" alt="Neon cyan and magenta skyline above a glowing perspective grid." width="800" height="450" loading="lazy" decoding="async">
+        <figcaption><span>01</span> Night grid</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/signal-tunnel.svg" alt="A glowing cyan and magenta tunnel with a signal pulse at its center." width="800" height="450" loading="lazy" decoding="async">
+        <figcaption><span>02</span> Signal tunnel</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="about">
+    <p><strong>About this build.</strong> A two-page entry for the haX.baby 404 Hackathon. The live link works; the broken link returns a real HTTP 404 with a cyberpunk error page and two small games.</p>
+    <div class="play">
+      <span><b>BREAKOUT</b>Mouse / finger / ← → · Space to launch · Hit the top for the next wave</span>
+      <span><b>FLAPPY</b>Tap / click / Space to flap · Gentle speed and wide gaps</span>
+    </div>
+  </div>
+
+  <p class="meta">
+    <span class="live">HTTP 200 OK</span>
+    <span class="dot" aria-hidden="true">/</span>
+    <span>haX.baby · 404 Hackathon</span>
+  </p>
+  <p class="fineprint">Built with OpenCode + DeepSeek V4.1 Flash Free · No third-party assets</p>
+</main>
+</body>
+</html>
